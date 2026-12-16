@@ -2,9 +2,48 @@ package ui;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.GraphicsEnvironment;
+import java.io.File;
 
 public class Theme {
     public static boolean isDarkRoast = false;
+
+    // Custom Font Loader (falls back cleanly to Segoe UI / Consolas if .ttf files are absent)
+    private static Font uiRegularBase;
+    private static Font uiBoldBase;
+    private static Font monoBase;
+
+    static {
+        uiRegularBase = loadFontFile("assets/fonts/PlusJakartaSans-Regular.ttf", "Segoe UI", Font.PLAIN);
+        uiBoldBase    = loadFontFile("assets/fonts/PlusJakartaSans-Bold.ttf",    "Segoe UI", Font.BOLD);
+        monoBase      = loadFontFile("assets/fonts/JetBrainsMono-Regular.ttf",   "Consolas", Font.PLAIN);
+    }
+
+    private static Font loadFontFile(String path, String fallbackFamily, int fallbackStyle) {
+        try {
+            File f = new File(path);
+            if (f.exists()) {
+                Font custom = Font.createFont(Font.TRUETYPE_FONT, f);
+                GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(custom);
+                return custom;
+            }
+        } catch (Exception ignored) {
+            // Fall back cleanly if the font file is missing or unreadable
+        }
+        return new Font(fallbackFamily, fallbackStyle, 14);
+    }
+
+    public static Font uiRegular(float size) {
+        return uiRegularBase.deriveFont(Font.PLAIN, size);
+    }
+
+    public static Font uiBold(float size) {
+        return uiBoldBase.deriveFont(Font.BOLD, size);
+    }
+
+    public static Font mono(float size, boolean bold) {
+        return monoBase.deriveFont(bold ? Font.BOLD : Font.PLAIN, size);
+    }
 
     // Dynamic Surface & Text Tokens (Switch automatically between Light Roast & Dark Roast)
     public static Color CANVAS_CREAM   = new Color(244, 237, 228);
@@ -26,15 +65,22 @@ public class Theme {
     public static Color AMBER_TEXT     = new Color(156, 94, 18);
     public static Color AMBER_PILL_BG  = new Color(253, 240, 216);
 
-    // Typography
-    public static final Font FONT_BRAND      = new Font("Serif", Font.BOLD, 24);
-    public static final Font FONT_PAGE_TITLE = new Font("SansSerif", Font.BOLD, 22);
-    public static final Font FONT_CARD_TITLE = new Font("SansSerif", Font.BOLD, 16);
-    public static final Font FONT_SUBTITLE   = new Font("SansSerif", Font.PLAIN, 12);
-    public static final Font FONT_BODY       = new Font("SansSerif", Font.PLAIN, 13);
-    public static final Font FONT_BOLD       = new Font("SansSerif", Font.BOLD, 13);
-    public static final Font FONT_BUTTON     = new Font("SansSerif", Font.BOLD, 13);
-    public static final Font FONT_METRIC     = new Font("SansSerif", Font.BOLD, 24);
+    // Typography (Projector-safe scale + full compatibility across all UI panels)
+    public static final Font FONT_BRAND        = uiBold(19f);        // Sidebar brand wordmark
+    public static final Font FONT_PAGE_TITLE   = uiBold(22f);        // Top screen titles
+    public static final Font FONT_TITLE        = FONT_PAGE_TITLE;    // Alias
+    public static final Font FONT_KPI          = uiBold(28f);        // Big Revenue / Profit / Queue numbers
+    public static final Font FONT_METRIC       = FONT_KPI;           // KPI card metric numbers
+    public static final Font FONT_CARD_TITLE   = uiBold(15.5f);      // Card & modal headers
+    public static final Font FONT_SUBTITLE     = uiRegular(13f);     // Subtitles & helper descriptions
+    public static final Font FONT_BODY         = uiRegular(13.5f);   // Table rows, inputs, menu item names
+    public static final Font FONT_BOLD         = uiBold(13f);        // Buttons, nav tabs, status badges
+    public static final Font FONT_BUTTON       = FONT_BOLD;          // Alias
+    public static final Font FONT_LABEL        = FONT_BOLD;          // Alias
+    public static final Font FONT_SMALL        = uiBold(11.5f);      // Table column headers, tiny labels
+    public static final Font FONT_TABLE_HEADER = FONT_SMALL;         // Alias
+    public static final Font FONT_MONO         = mono(12.5f, false); // Prices, IDs, DSA Inspector, Receipt
+    public static final Font FONT_MONO_BOLD    = mono(12.5f, true);  // Bold receipt totals & IDs
 
     public static void setDarkRoast(boolean dark) {
         isDarkRoast = dark;

@@ -50,6 +50,7 @@ public class MainFrame extends JFrame {
         setMinimumSize(new Dimension(1040, 660));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+        setIconImage(EspressoLogo.createWindowIcon(64));
 
         this.toast = new ToastNotification(this);
 
@@ -118,11 +119,11 @@ public class MainFrame extends JFrame {
         ));
 
         statusBarLabel = new JLabel("Ready");
-        statusBarLabel.setFont(new Font("SansSerif", Font.BOLD, 12));
+        statusBarLabel.setFont(Theme.uiBold(12f));
         statusBarLabel.setForeground(Theme.ESPRESSO_DARK);
 
         JLabel engineBadge = new JLabel("Ctrl+Z: Undo  •  Auto-Saved CSV  •  Zero java.util");
-        engineBadge.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        engineBadge.setFont(Theme.uiRegular(11f));
         engineBadge.setForeground(Theme.TEXT_MUTED);
 
         statusBar.add(statusBarLabel, BorderLayout.WEST);
@@ -143,25 +144,37 @@ public class MainFrame extends JFrame {
         sidebar.setPreferredSize(new Dimension(238, 0));
         sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, Theme.BORDER_TAN));
 
-        // Brand Header Block
+        // Brand Header Block (Animated Logo + Title Lockup)
         Color brandBg = Theme.isDarkRoast ? new Color(24, 18, 14) : new Color(92, 68, 49);
-        JPanel brandBox = new JPanel(new GridLayout(2, 1, 0, 3));
+        JPanel brandBox = new JPanel(new BorderLayout(11, 0));
         brandBox.setBackground(brandBg);
         brandBox.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(0, 0, 1, 0, Theme.BORDER_TAN),
-                new EmptyBorder(20, 22, 20, 22)
+                new EmptyBorder(16, 16, 16, 14)
         ));
+
+        EspressoLogo logoMark = new EspressoLogo(42, true);
+
+        JPanel brandText = new JPanel();
+        brandText.setLayout(new BoxLayout(brandText, BoxLayout.Y_AXIS));
+        brandText.setOpaque(false);
 
         JLabel brandTitle = new JLabel("ESPRESSO");
         brandTitle.setFont(Theme.FONT_BRAND);
         brandTitle.setForeground(new Color(245, 236, 226));
 
-        JLabel brandSub = new JLabel("POS & OPERATIONS SUITE");
-        brandSub.setFont(new Font("SansSerif", Font.BOLD, 10));
+        JLabel brandSub = new JLabel("POS & OPERATIONS");
+        brandSub.setFont(Theme.uiBold(10f));
         brandSub.setForeground(new Color(214, 198, 182));
 
-        brandBox.add(brandTitle);
-        brandBox.add(brandSub);
+        brandText.add(Box.createVerticalGlue());
+        brandText.add(brandTitle);
+        brandText.add(Box.createVerticalStrut(2));
+        brandText.add(brandSub);
+        brandText.add(Box.createVerticalGlue());
+
+        brandBox.add(logoMark, BorderLayout.WEST);
+        brandBox.add(brandText, BorderLayout.CENTER);
 
         // Navigation Links
         JPanel navList = new JPanel();
@@ -170,7 +183,7 @@ public class MainFrame extends JFrame {
         navList.setBorder(new EmptyBorder(22, 16, 16, 16));
 
         JLabel menuHeading = new JLabel("OPERATIONS");
-        menuHeading.setFont(new Font("SansSerif", Font.BOLD, 10));
+        menuHeading.setFont(Theme.uiBold(10f));
         menuHeading.setForeground(Theme.TEXT_MUTED);
         menuHeading.setBorder(new EmptyBorder(0, 10, 8, 0));
         menuHeading.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -202,7 +215,7 @@ public class MainFrame extends JFrame {
         ));
 
         JLabel toolsHeading = new JLabel("WORKSPACE");
-        toolsHeading.setFont(new Font("SansSerif", Font.BOLD, 10));
+        toolsHeading.setFont(Theme.uiBold(10f));
         toolsHeading.setForeground(Theme.TEXT_MUTED);
         toolsHeading.setBorder(new EmptyBorder(0, 8, 8, 0));
         toolsHeading.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -273,12 +286,12 @@ public class MainFrame extends JFrame {
         stationBadge.setBorder(new EmptyBorder(0, 6, 0, 6));
 
         JLabel dot = new JLabel("●");
-        dot.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        dot.setFont(Theme.uiRegular(11f));
         dot.setForeground(Theme.SAGE_TEXT);
 
         String shiftName = Theme.isDarkRoast ? "Evening Shift" : "Morning Shift";
         JLabel stationText = new JLabel("Counter 01  •  " + shiftName);
-        stationText.setFont(new Font("SansSerif", Font.BOLD, 12));
+        stationText.setFont(Theme.uiBold(12f));
         stationText.setForeground(Theme.ESPRESSO_DARK);
 
         stationBadge.add(dot);
@@ -322,7 +335,7 @@ public class MainFrame extends JFrame {
 
         ModernComponents.RoundedButton popBtn = new ModernComponents.RoundedButton(
                 "Pop & Undo Last", Theme.RUST_PILL_BG, Theme.RUST_TEXT, 10);
-        popBtn.setFont(new Font("SansSerif", Font.BOLD, 12));
+        popBtn.setFont(Theme.uiBold(12f));
         popBtn.setBorder(new EmptyBorder(6, 10, 6, 10));
         popBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
         popBtn.addActionListener(e -> triggerGlobalUndo());
@@ -363,15 +376,15 @@ public class MainFrame extends JFrame {
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 145));
 
         JLabel h = new JLabel(heading);
-        h.setFont(new Font("SansSerif", Font.BOLD, 12));
+        h.setFont(Theme.uiBold(12f));
         h.setForeground(Theme.ESPRESSO_DARK);
         h.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        metaLbl.setFont(new Font("SansSerif", Font.BOLD, 11));
+        metaLbl.setFont(Theme.uiBold(11f));
         metaLbl.setForeground(Theme.CARAMEL_ACCENT);
         metaLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        detailLbl.setFont(new Font("Monospaced", Font.PLAIN, 11));
+        detailLbl.setFont(Theme.mono(11f, false));
         detailLbl.setForeground(Theme.TEXT_MUTED);
         detailLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
 
