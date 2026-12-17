@@ -45,7 +45,7 @@ public class MainFrame extends JFrame {
     public MainFrame() {
         this.controller = new CoffeeShopController();
 
-        setTitle("Espresso — Coffee Shop Management System");
+        setTitle("Expresso — Coffee Shop Management System");
         setSize(1240, 760);
         setMinimumSize(new Dimension(1040, 660));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -159,7 +159,7 @@ public class MainFrame extends JFrame {
         brandText.setLayout(new BoxLayout(brandText, BoxLayout.Y_AXIS));
         brandText.setOpaque(false);
 
-        JLabel brandTitle = new JLabel("ESPRESSO");
+        JLabel brandTitle = new JLabel("EXPRESSO");
         brandTitle.setFont(Theme.FONT_BRAND);
         brandTitle.setForeground(new Color(245, 236, 226));
 
